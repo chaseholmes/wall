@@ -1,0 +1,25 @@
+services:
+  helloworld:
+    build:
+      context: ./helloworld
+      dockerfile: Dockerfile
+    container_name: helloworld
+    ports:
+      - "50051:50051"
+    networks:
+      - my-network
+
+  greeter:
+    build:
+      context: .
+      dockerfile: ./greeter/Dockerfile
+    container_name: greeter
+    ports:
+      - "8080:8080"
+    depends_on:
+      - helloworld
+    networks:
+      - my-network
+
+networks:
+  my-network:
